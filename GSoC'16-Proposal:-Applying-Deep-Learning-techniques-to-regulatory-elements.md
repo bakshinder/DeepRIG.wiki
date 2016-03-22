@@ -2,7 +2,7 @@
 ## Name and Contact Information :bust_in_silhouette: 
 **Name:** Bakshinder Pal Singh  
 **College:** [Indian Institute of Technology, Delhi](http://www.iitd.ac.in)  
-**Email:** [bakshinderkhalsa@gmail.com](mailto:bakshinderkhalsa@gmail.com)  
+**Email:** <bakshinderkhalsa@gmail.com>  
 **IRC Handle:** bakshinder at freenode.net  
 **Github handle:** [bakshinder](https://github.com/bakshinder)  
 **Postal Address:** C-19, Nilgiri Hostel, IIT Delhi, Hauz Khas, New Delhi, India - 110016  
