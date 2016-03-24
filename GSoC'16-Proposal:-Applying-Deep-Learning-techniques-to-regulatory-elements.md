@@ -10,29 +10,29 @@
 
 
 ## Biographical Information :smile: 
-Hey readers! I am a Senior Postgraduate at IIT Delhi, India and is very inquisitive in tinkering Neural Networks to broad ranging areas. I work on dual boot system with Mac OS X and Ubuntu 14.04 LTS with TensorFlow, Theano and Caffe frameworks with both C++ and Python bindings with CUDA and cuDNN optimizations.
-
+Hey readers! I am a Senior Postgraduate at IIT Delhi, India and is very inquisitive in tinkering Neural Networks to broad impact areas, taking a hunch at solving human-centered intricate puzzles like Cancer or Alzheimer's and also equip myself habitually with state-of-art research happening in this scope. I thus see myself eventually closer by extracting truly relevant features from my GSoC'16 experience. 
 ### Related Work :zap: 
 My relevant work related to Deep Learning includes:
 * Analyzing fMRI data to map Brain's Functional Connectivity through Auto-Encoders & Hidden Markov Model using TensorFlow.  
 * Product Retrieval through GoogLeNet Transfer Learning deployed in Realtime adAPtive detecTOR ([RAPTOR](http://raptor.berkeleyvision.org/)) using Theano.  
 
 # About the Project :book: 
-Various Regulatory Elements forms an essential role in DNA transcription and thus contribute immensely in protein expression and thus making 80% genome useful for disease causality mechanisms as demonstrated in [ENCODE](http://www.nature.com/nature/journal/v489/n7414/full/nature11247.html) project. Ascribing regulatory elements to certain sequence motifs may depend on several Genomic and Epigenomic data inputs like DNA Sequence, Nucleosome Positioning, Transcription Factors, DNA Accessibility, Histone Modifications, DNA Methylation, RNA expression and Chromatin States primarily based on [Epigenome Roadmap](http://www.nature.com/nature/journal/v518/n7539/full/nature14248.html).
+Various Regulatory Elements perform an essential role in DNA transcription and thus contribute immensely in modulating protein expression along-with triggering epigenetic pathways for disease causality mechanisms as demonstrated in [ENCODE](http://www.nature.com/nature/journal/v489/n7414/full/nature11247.html) project. Ascribing regulatory elements to certain sequence motifs may depend on several Genomic and Epigenomic data inputs like DNA Sequence, Nucleosome Positioning, Transcription Factors, DNA Accessibility, Histone Modifications, DNA Methylation, RNA expression and Chromatin States primarily based on [International Human Epigenome Consortium](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3630389/).
 
 ## Problem Description and Motivation :lock: 
-Using Histone Marks and DNaseI data has already been employed as foot-printing strategy for TF binding in [ChromHMM](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3577932/) and [Segway](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3340533/) and determining chromatin states. Several work like [DeepBind](http://www.nature.com/nbt/journal/v33/n8/full/nbt.3300.html), [DeepSEA](http://www.nature.com/nmeth/journal/v12/n10/full/nmeth.3547.html), [Basset](http://biorxiv.org/content/early/2016/02/18/028399) and [DanQ](http://biorxiv.org/content/biorxiv/early/2015/12/20/032821) and a more recent one [Chromputer](https://simons.berkeley.edu/talks/anshul-kundaje-03-08-16) have sufficiently tackled the difficulty in marking chromatin states, TF Binding and Regulatory Elements Identification using [DeepLIFT](https://www.youtube.com/watch?v=2vpKB3j-OY0).
+Using Histone Marks and DNaseI data has already been employed as segmentation paradigm for TF binding in [ChromHMM](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3577932/) and [Segway](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3340533/) and determining chromatin modifications. Several work like [DeepBind](http://www.nature.com/nbt/journal/v33/n8/full/nbt.3300.html), [DeepSEA](http://www.nature.com/nmeth/journal/v12/n10/full/nmeth.3547.html), [Basset](http://biorxiv.org/content/early/2016/02/18/028399) and [DanQ](http://biorxiv.org/content/biorxiv/early/2015/12/20/032821) and a more recent one [Chromputer](https://simons.berkeley.edu/talks/anshul-kundaje-03-08-16) have sufficiently tackled the difficulty in marking chromatin states, TF Binding and Regulatory Elements Identification using [DeepLIFT](https://www.youtube.com/watch?v=2vpKB3j-OY0), all based on deep convolutional neural networks.
 
-It has already been proved [deep convolutional RNNs with LSTM](http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=6638947&tag=1) have surpassed gains than any other algorithm in both Audio and Visual Recognition tasks and the research in this project provides apt kind of data structure and (still uncharted) opportunity for application.
+It has already been proved [Deep Convolutional Recurrent Neural Networks with Long Short-Term Memory](http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=6638947&tag=1) have surpassed gains than any other algorithm in both Audio and Visual Recognition tasks and research in this project provides apt<sup>[1](#context-based-data-structure)</sup> kind of data structure and (still uncharted) opportunity for application.
 
 ## Implementation Plan :unlock: 
-Deploying various parts of this project will be in steps and progressing further will be based on accuracy metric obtained against available Deep Learning based models like DeepBind, DeepSEA, Basset, DanQ and Chromputer.
+Keeping the project modular comes handy in implementation.  
 ### Deep ConvRNN with LSTM for ATAC-Seq and DNA Sequence
-Creating convolutional recurrent neural network with Long Short-Term Memory Framework for ATAC-Sequence and DNA Sequence will be the essential underlying step and will set the groundwork for integrating various genomic and epigenomic databases and thus improve prediction probability of DNA accessibility and histone marks.
+Creating convolutional recurrent neural network with Long Short-Term Memory<sup>[2](#deep-bidirectional-lstms)</sup> Framework for ATAC-Sequence and DNA Sequence will be the essential underlying step and will set the groundwork for integrating various genomic and epigenomic databases and thus improve prediction probability of DNA accessibility and histone marks.
 
-Applying 1hot-encoding to DNA Sequence (being similar to PWM) and thus applying Convolution and Pooling and Re-LU Layers to extract broad features. Similarly using CTCF state ATAC-Seq and Fraglen plotted around accessible binding site to get [Position Aware V-plots](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3215028/) to extract features, We can combine both these in [Multi-Modal](http://machinelearning.wustl.edu/mlpapers/paper_files/ICML2011Ngiam_399.pdf) [Multi-Task](http://www.cs.cornell.edu/~caruana/mlj97.pdf) Learning to get different Chromatin States and TF binding. 
-### Integrating other datasets like DNase-Seq+MNase-Seq
-With higher signal to noise ratio databases like DNase-Seq and MNase-Seq combined, We can check if our approach yields better results and prediction accuracy improves. Also incorporating ChIP-Seq and FAIRE-Seq data to improve upon chromatin accessibility markers for better enriched model.
+Applying one-hot encoding for each ATGC to DNA Sequence (being similar to PWM) and thus applying Convolution and Pooling and Re-LU Layers to extract broad features as in DeepBind. Similarly using CTCF state ATAC-Seq and Fraglen plotted around accessible binding site to get [Position Aware V-plots](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3215028/) to extract features, We can combine both these in [Multi-Modal](http://machinelearning.wustl.edu/mlpapers/paper_files/ICML2011Ngiam_399.pdf) [Multi-Task](http://www.cs.cornell.edu/~caruana/mlj97.pdf) Learning to get different Chromatin States and TF binding. 
+
+### Integrating other datasets like DNase-Seq+MNase-Seq and ChIP-Seq
+With higher signal to noise ratio than ATAC-Seq, DNase-Seq and MNase-Seq combined will yield better results and prediction accuracy improvement along with DNA-Seq. Also incorporating ChIP-Seq data to improve upon chromatin accessibility markers for better enriched model. Performance metric being both Area under Curve (AUC) for Classification and Area under Precision-Recall Curve (PR AUC) with the latter being more important.
 
 ### DeepRIG Framework :chart_with_upwards_trend: 
 Creating a framework for varied data inputs into our pipeline to foster open-source multiple training sources to identify motifs and sequence grammars and retrieve information about Chromatin state and naming this as DeepRIG framework.  
@@ -41,13 +41,33 @@ Proposed DeepRIG pipeline is
 ![Proposed convolutional RNN Framework with LSTM.](https://github.com/bakshinder/DeepRIG/blob/master/deepRNNframework.png)
 
 ## Design Decisions :key: 
+### Context-based Data Structure
+Genomic and Epigenomic Data provides an excellent amalgamation of complex interdependent phenomena with specific DNA sites serving as triggers for epigenetics to modify gene function as:  
+ 1. Long-Range Transcription Factors being generally located thousand of base-pairs away from genes they regulate and amount of non-coding DNA being 95% makes the mapping a lot more intricate making LSTMs a lot worthy.  
+ 1. Enormous High throughput DNA sequencing data availablity signifying epigenome's big play giving convolutional part in neural network to extract meaningful patterns with low noise to signal ratio.  
+ 1. Different Epigenomic Data registry from PBMs, RNAcompete and HT-SELEX leading to very high affinity sequences making recurrent neural machines to devise states and information learning between them more enriched.    
+
+### Deep Bidirectional-LSTMs
+More powerful in forward-backward context understanding, [Deep Bidirectional-LSTMs](http://www.cs.toronto.edu/~graves/asru_2013.pdf) preserves sequential grammar and motif tagging robustly. As TF effect binding activity thousands of base-pairs to right or left thus making bidirectional and &plusmn;1000bps in our recurrent state machine quite useful. And Recurrent Neural Networks with Long Short-Term Memory also try to remember for arbitrary time making motif tagging quite robust in DeepRIG model but we can train different models with variations in this case.  
+
+
+
+### DeepRIG Structure
+Epigenetics aspects being assayed has many different components which are contributing factors in transcription which can be integrated as different verticals along with **DNA Sequence**:
+* **Histone Modifications**: Integrated through ChIP-Seq module playing integral role in DeepRIG framework.  
+* **DNA Methylation**: Integrated through multiple options like Whole Genome Bisulphite-Seq, RRBS, MeDIP-Seq and MRE-Seq during later stages as sufficient data becomes available. 
+* **Chromatin Accessibility**: Utilizing DNase-Seq, MNase-Seq and ATAC-Seq with various epigenomic data and testing to build efficiency and thus contributing primarily in making up *multi-socket like* DeepRIG structure.  
+* **Gene Expression**: RNA-Seq and expression arrays could be explored as possible integration later.  
+* **Small RNA Expression**: smRNA-Seq miRNA mapping with whole DNA after being properly established in literature and thus can be further incorporated into DeepRIG later.  
+
+Being very complex problem in its makeup and by providing structure to different possible contributing factors in our understanding of Genome, A solution could thus be comprehended in our proposed DeepRIG structure.
 
 ## Timeline :date: 
 **Week 1:** April 22 - April 28  
 Community Bonding and chalking out project related resources like GPU cluster and other details. Loading system with Deep Learning modules like Tensorflow.
 
 **Week 2-3:** April 29 - May 12  
-Familiarize myself with available DeepBIND and DeepSEA code-bases and also Segway and ChromHMM for its importance in test and validation of our DeepRIG module. Doing Self-coding before official coding period starts and laying out RNN layers groundwork with different parameters in layer structure to test during training RNN.
+Familiarize myself with available DeepBind and DeepSEA code-bases(for DNA Seq 1hot encoding) and also Segway and ChromHMM for its importance in test and validation of our DeepRIG module. Doing Self-coding before official coding period starts and laying out RNN layers groundwork with different parameters in layer structure to test during training RNN.
 
 **Week 4:** May 13 - May 20  
 Doing self coding to create 1hot encoding classifier for DNA Sequence and create basic Deep RNN framework to build upon further. Training DNA Sequence to get PWM-like structure and comparing the two.
