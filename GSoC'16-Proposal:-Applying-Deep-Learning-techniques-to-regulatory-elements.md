@@ -22,7 +22,7 @@ Various Regulatory Elements perform an essential role in DNA transcription and t
 ## Problem Description and Motivation :lock: 
 Using Histone Marks and DNaseI data has already been employed as segmentation paradigm for TF binding in [ChromHMM](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3577932/) and [Segway](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3340533/) and determining chromatin modifications. Several work like [DeepBind](http://www.nature.com/nbt/journal/v33/n8/full/nbt.3300.html), [DeepSEA](http://www.nature.com/nmeth/journal/v12/n10/full/nmeth.3547.html), [Basset](http://biorxiv.org/content/early/2016/02/18/028399) and [DanQ](http://biorxiv.org/content/biorxiv/early/2015/12/20/032821) and a more recent one [Chromputer](https://simons.berkeley.edu/talks/anshul-kundaje-03-08-16) have sufficiently tackled the difficulty in marking chromatin states, TF Binding and Regulatory Elements Identification using [DeepLIFT](https://www.youtube.com/watch?v=2vpKB3j-OY0), all based on deep convolutional neural networks.
 
-It has already been proved [Deep Convolutional Recurrent Neural Networks with Long Short-Term Memory](http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=6638947&tag=1) have surpassed gains than any other algorithm in both Audio and Visual Recognition tasks and research in this project provides semantic<sup>[see underlying data-structure](#context-based-data-structure)</sup> data-structure and (still uncharted) opportunity for application. So, an Open-source collaborative **DeepRIG pipeline** is proposed to predict Chromatin State, TF binding and other regulatory elements utilizing Deep Convolutional Bi-directional Long Short-Term Memory framework to get meaningful inferences.
+It has already been proved [Deep Convolutional Recurrent Neural Networks with Long Short-Term Memory](http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=6638947&tag=1) have surpassed gains than any other algorithm in both Audio and Visual Recognition tasks and research in this project provides semantic<sup>[see underlying data-structure](#context-based-data-structure)</sup> data-structure and (still uncharted) opportunity for application. So, an Open-source collaborative **DeepRIG pipeline** is proposed to predict Chromatin State, TF binding and other regulatory elements utilizing [Deep Convolutional Bi-directional Long Short-Term Memory](http://www.cs.toronto.edu/%7Egraves/asru_2013.pdf) framework to get meaningful inferences.
 
 ## Implementation Plan :unlock: 
 Keeping the project modular comes handy in implementation.  
@@ -61,14 +61,14 @@ Epigenetics aspects being assayed has many different components which are contri
 * **Gene Expression**: RNA-Seq and expression arrays could be explored as possible integration later.  
 * **Small RNA Expression**: smRNA-Seq miRNA mapping with whole DNA after being properly established in literature and thus can be further incorporated into DeepRIG later.  
 
-Being very complex problem in its makeup and by providing structure to different possible contributing factors in our understanding of Genome, A solution could thus be comprehended in our proposed DeepRIG structure.
+Being very complex problem in its makeup and by providing structure to different possible contributing factors in our understanding of Genome, a solution could thus be comprehended in proposed DeepRIG structure by segregating into different contributing verticals.
 
 ## Timeline :date: 
 **Week 1:** April 22 - April 28  
-Community Bonding and chalking out project related resources like GPU cluster and other details. Loading system with Deep Learning modules like Tensorflow.
+Community Bonding and chalking out project related resources like GPU cluster and other details. Loading testing system with Deep Learning modules like Tensorflow and making it ready.
 
 **Week 2-3:** April 29 - May 12  
-Familiarize myself with available DeepBind and DeepSEA code-bases(for DNA Seq 1hot encoding) and also Segway and ChromHMM for its importance in test and validation of our DeepRIG module. Doing Self-coding before official coding period starts and laying out RNN layers groundwork with different parameters in layer structure to test during training RNN.
+Familiarize myself with available DeepBind and DeepSEA code-bases and also Segway and ChromHMM for its importance in test and validation of our DeepRIG module. Doing Self-coding before official coding period starts and laying out RNN layers groundwork with different parameters in layer structure to test during training RNN.
 
 **Week 4:** May 13 - May 20  
 Doing self coding to create 1hot encoding classifier for DNA Sequence and create basic Deep RNN framework to build upon further. Training DNA Sequence to get PWM-like structure and comparing the two.
