@@ -101,3 +101,5 @@ DeepRIG Framework with focus on open-source multiple data input collaboration to
 
 ## Benefits to Community :octocat: 
 A Deep Learning framework trained on available Genomic and Epigenomic datasets can be used as to study in Gene Expression and Regulation to study underlying mechanisms in disease for better understanding and finding cure. A diverse module incorporating different sequencing data sources will be robust in its prediction motifs and sequence grammars. It will also be useful Cancer researchers for formulating better gene targeting medicines by providing an open source collaborative tool and easier in use.
+
+Link to active documentation wiki is maintained at [DeepRIG Wiki](https://github.com/bakshinder/DeepRIG/wiki).
